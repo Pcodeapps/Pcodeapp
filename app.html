@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pcode</title>
+<meta name="theme-color" content="#151724">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#151724;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);
+  --text:#e9ecf5;--muted:#9aa2b8;--cyan:#22e3cf;--blue:#5fa8f0;--purple:#a855f7;--red:#f43f5e;
+  --grad:linear-gradient(120deg,var(--cyan),var(--blue) 50%,var(--purple));
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:"Vazirmatn",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;
+  background-image:radial-gradient(circle at 90% -10%,rgba(34,227,207,.16),transparent 45%),
+                   radial-gradient(circle at 0% 110%,rgba(168,85,247,.18),transparent 45%);
+  background-attachment:fixed;
+}
+button,input{font:inherit;color:inherit}
+.hidden{display:none!important}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ورود */
+#login{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:32px 22px}
+#login .logo{width:120px;height:120px;margin:0 auto 10px;filter:drop-shadow(0 0 24px rgba(95,168,240,.45))}
+#login h1{text-align:center;font-size:2.2rem;font-weight:900;direction:ltr}
+#login p.sub{text-align:center;color:var(--muted);margin-bottom:30px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.9rem;margin-bottom:6px}
+.field input{
+  width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(10,12,20,.55);outline:none;direction:ltr;text-align:left;
+}
+.field input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(95,168,240,.15)}
+.btn{
+  width:100%;border:0;border-radius:14px;padding:13px;font-weight:700;cursor:pointer;
+  background:var(--grad);color:#0d1018;
+}
+.btn:disabled{opacity:.6}
+.msg{min-height:1.6em;margin-top:12px;text-align:center;font-size:.9rem;color:#fda4af}
+
+/* اصلی */
+#main{min-height:100%;padding-bottom:30px}
+.top{
+  position:sticky;top:0;z-index:10;padding:14px 16px 12px;
+  background:rgba(21,23,36,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:10px}
+.bar .logo{width:38px;height:38px;flex:none}
+.bar h2{font-size:1.2rem;font-weight:900;flex:1;display:flex;align-items:center;gap:8px}
+.badge{font-size:.78rem;font-weight:700;padding:1px 10px;border-radius:99px;background:rgba(95,168,240,.18);color:#9cc9f7}
+.icon-btn{
+  width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  display:grid;place-items:center;cursor:pointer;font-size:1.1rem;flex:none;
+}
+.icon-btn:active{transform:scale(.94)}
+.spin{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tools{display:flex;gap:8px;margin-top:12px}
+.tools input{
+  flex:1;min-width:0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(10,12,20,.55);outline:none;
+}
+.tools input:focus{border-color:var(--blue)}
+.chip{
+  padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  cursor:pointer;font-size:.88rem;white-space:nowrap;
+}
+.chip.on{background:var(--grad);color:#0d1018;border-color:transparent;font-weight:700}
+
+#list{padding:14px 14px 0;display:grid;gap:12px}
+.card{
+  position:relative;padding:16px 16px 12px;border-radius:20px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  animation:in .35s ease both;
+}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card.new{border-color:rgba(34,227,207,.45)}
+.card .new-tag{
+  position:absolute;top:12px;left:12px;font-size:.72rem;font-weight:700;padding:1px 9px;border-radius:99px;
+  background:var(--cyan);color:#0d1018;
+}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.avatar{
+  width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:900;flex:none;
+  background:linear-gradient(135deg,rgba(34,227,207,.25),rgba(168,85,247,.25));
+}
+.who b{display:block;font-size:.95rem;line-height:1.4}
+.who small{color:var(--muted);font-size:.78rem}
+.idea{white-space:pre-wrap;word-wrap:break-word;color:#d8dcea;font-size:.97rem}
+.idea.clamp{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.more{background:none;border:0;color:var(--blue);font-size:.85rem;cursor:pointer;margin-top:4px}
+.contact{
+  margin-top:10px;display:inline-flex;align-items:center;gap:6px;font-size:.85rem;
+  padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line);
+  cursor:pointer;direction:ltr;
+}
+.actions{display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.actions button{
+  flex:1;padding:8px;border-radius:12px;border:1px solid var(--line);background:transparent;
+  cursor:pointer;font-size:.85rem;
+}
+.actions .del{color:#fda4af}
+.actions .del:active{background:rgba(244,63,94,.12)}
+
+.state{text-align:center;color:var(--muted);padding:70px 20px}
+.state .big{font-size:3rem;margin-bottom:8px}
+.state button{margin-top:14px;width:auto;padding:10px 24px}
+
+#toast{
+  position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);opacity:0;z-index:50;
+  background:#262a3d;border:1px solid var(--line);padding:10px 20px;border-radius:14px;
+  font-size:.9rem;transition:.25s;pointer-events:none;white-space:nowrap;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="pg" x1="25" y1="22" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22e3cf"/><stop offset=".5" stop-color="#5fa8f0"/><stop offset="1" stop-color="#b14ef5"/>
+    </linearGradient>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <g fill="none" stroke="url(#pg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M28 51V26H57A18.5 18.5 0 0 1 57 63H41V76H28V58L34.5 51.5V33H43.5"/>
+        <path d="M52.5 32.5H57A12 12 0 0 1 57 56.5H48.5"/>
+        <path d="M43.5 56.5H38L34.5 60V76"/>
+        <path d="M40.5 71.5V63"/>
+        <path d="M38.5 44.5H43M48.5 40L44 44.5L48.5 49M54 38L50.5 51M57 40L61.5 44.5L57 49"/>
+        <g fill="#151724">
+          <circle cx="46" cy="33" r="2.5"/><circle cx="34.5" cy="46.5" r="2.5"/><circle cx="46" cy="56.5" r="2.5"/>
+          <circle cx="34.5" cy="65" r="2.5"/><circle cx="40.5" cy="69" r="2.5"/>
+        </g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- صفحه ورود -->
+<div id="login" class="hidden">
+  <svg class="logo"><use href="#logo"/></svg>
+  <h1><span class="g">Pcode</span></h1>
+  <p class="sub">ایده‌های کاربران</p>
+  <form class="panel" id="loginForm">
+    <div class="field">
+      <label for="email">ایمیل</label>
+      <input id="email" type="email" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <label for="pass">رمز عبور</label>
+      <input id="pass" type="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn" id="loginBtn" type="submit">ورود</button>
+    <div class="msg" id="loginMsg"></div>
+  </form>
+</div>
+
+<!-- صفحه ایده‌ها -->
+<div id="main" class="hidden">
+  <div class="top">
+    <div class="bar">
+      <svg class="logo"><use href="#logo"/></svg>
+      <h2>ایده‌ها <span class="badge" id="count">۰</span></h2>
+      <button class="icon-btn" id="refreshBtn" aria-label="به‌روزرسانی">⟳</button>
+      <button class="icon-btn" id="logoutBtn" aria-label="خروج">⏻</button>
+    </div>
+    <div class="tools">
+      <input id="search" type="search" placeholder="جستجو در ایده‌ها…">
+      <button class="chip on" data-f="all">همه</button>
+      <button class="chip" data-f="new">جدید</button>
+    </div>
+  </div>
+  <div id="list"></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ============ تنظیمات — همان مقادیر سایت ============ */
+var SUPABASE_URL = 'https://ywvqrobvpxavtnrkmvxb.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_Rr9Sk45n9mHvLIyVunqU-g_V3Vqz7iQ';
+/* ==================================================== */
+
+var API = SUPABASE_URL.replace(/\/$/, '');
+var $ = function(id){ return document.getElementById(id); };
+var ideas = [], filter = 'all', seenMax = 0, newIds = {};
+
+/* ---------- ذخیره‌سازی ---------- */
+function store(k, v){
+  try{ if (v === undefined) return JSON.parse(localStorage.getItem(k));
+       if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); }
+  catch(e){ return null; }
+}
+function fa(n){ return Number(n).toLocaleString('fa-IR'); }
+function toast(t){
+  var el = $('toast'); el.textContent = t; el.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(function(){ el.classList.remove('show'); }, 2000);
+}
+
+/* ---------- احراز هویت ---------- */
+function saveSession(j){
+  store('session', { access: j.access_token, refresh: j.refresh_token,
+                     exp: Math.floor(Date.now()/1000) + (j.expires_in || 3600) });
+}
+function authRequest(grant, body){
+  return fetch(API + '/auth/v1/token?grant_type=' + grant, {
+    method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){
+    return r.json().then(function(j){
+      if (!r.ok) throw new Error(j.error_description || j.msg || j.error || ('HTTP ' + r.status));
+      saveSession(j); return j.access_token;
+    });
+  });
+}
+function getToken(force){
+  var s = store('session');
+  if (!s) return Promise.reject(new Error('no-session'));
+  if (!force && s.exp - 60 > Date.now()/1000) return Promise.resolve(s.access);
+  return authRequest('refresh_token', { refresh_token: s.refresh });
+}
+function api(path, opts, retried){
+  opts = opts || {};
+  return getToken(false).then(function(tok){
+    var h = Object.assign({ apikey: SUPABASE_KEY, Authorization: 'Bearer ' + tok }, opts.headers || {});
+    return fetch(API + '/rest/v1/' + path, Object.assign({}, opts, { headers: h }));
+  }).then(function(r){
+    if (r.status === 401 && !retried) return getToken(true).then(function(){ return api(path, opts, true); });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r;
+  });
+}
+function showLogin(){ $('main').classList.add('hidden'); $('login').classList.remove('hidden'); }
+function showMain(){ $('login').classList.add('hidden'); $('main').classList.remove('hidden'); load(); }
+
+$('loginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  if (API.indexOf('YOUR-') > -1){ $('loginMsg').textContent = 'آدرس و کلید Supabase تنظیم نشده است.'; return; }
+  var btn = $('loginBtn'); btn.disabled = true; btn.textContent = 'در حال ورود…'; $('loginMsg').textContent = '';
+  authRequest('password', { email: $('email').value.trim(), password: $('pass').value })
+    .then(function(){ $('pass').value = ''; showMain(); })
+    .catch(function(err){
+      $('loginMsg').textContent = /invalid/i.test(err.message) ? 'ایمیل یا رمز عبور اشتباه است.'
+        : /fetch|network/i.test(err.message) ? 'اتصال اینترنت را بررسی کنید.' : 'ورود ناموفق بود: ' + err.message;
+    })
+    .finally(function(){ btn.disabled = false; btn.textContent = 'ورود'; });
+});
+$('logoutBtn').addEventListener('click', function(){
+  if (!confirm('از حساب خارج می‌شوید؟')) return;
+  store('session', null); ideas = []; showLogin();
+});
+
+/* ---------- ایده‌ها ---------- */
+function stateBox(icon, text, withRetry){
+  var d = document.createElement('div'); d.className = 'state';
+  d.innerHTML = '<div class="big"></div><div></div>';
+  d.firstChild.textContent = icon; d.lastChild.textContent = text;
+  if (withRetry){
+    var b = document.createElement('button'); b.className = 'btn'; b.textContent = 'تلاش دوباره';
+    b.onclick = load; d.appendChild(b);
+  }
+  return d;
+}
+function load(){
+  var rb = $('refreshBtn'); rb.classList.add('spin');
+  if (!ideas.length){ $('list').replaceChildren(stateBox('⏳', 'در حال دریافت ایده‌ها…')); }
+  api('ideas?select=*&order=created_at.desc&limit=1000')
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      ideas = data;
+      seenMax = store('seenMax') || 0;
+      ideas.forEach(function(i){ if (seenMax && i.id > seenMax) newIds[i.id] = 1; });
+      var max = ideas.reduce(function(m, i){ return Math.max(m, i.id); }, seenMax);
+      store('seenMax', max);
+      render();
+      var n = Object.keys(newIds).length;
+      if (n) toast(fa(n) + ' ایدهٔ جدید');
+    })
+    .catch(function(err){
+      if (err.message === 'no-session' || /refresh|invalid/i.test(err.message)){ store('session', null); showLogin(); return; }
+      $('list').replaceChildren(stateBox('📡', 'دریافت ایده‌ها ناموفق بود. اتصال اینترنت را بررسی کنید.', true));
+    })
+    .finally(function(){ rb.classList.remove('spin'); });
+}
+function fmtDate(s){
+  try{ return new Date(s).toLocaleString('fa-IR', { year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit' }); }
+  catch(e){ return s; }
+}
+function copy(text, label){
+  function fallback(){
+    var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t);
+    t.select(); try{ document.execCommand('copy'); }catch(e){} t.remove();
+  }
+  if (navigator.clipboard) navigator.clipboard.writeText(text).catch(fallback); else fallback();
+  toast(label + ' کپی شد');
+}
+function del(item, card){
+  if (!confirm('این ایده حذف شود؟')) return;
+  api('ideas?id=eq.' + item.id, { method: 'DELETE', headers: { Prefer: 'return=minimal' } })
+    .then(function(){
+      ideas = ideas.filter(function(i){ return i.id !== item.id; });
+      card.style.transition = '.25s'; card.style.opacity = '0'; card.style.transform = 'scale(.96)';
+      setTimeout(render, 250); toast('حذف شد');
+    })
+    .catch(function(){ toast('حذف ناموفق بود'); });
+}
+function el(tag, cls, text){
+  var e = document.createElement(tag); if (cls) e.className = cls;
+  if (text != null) e.textContent = text; return e;
+}
+function render(){
+  var q = $('search').value.trim().toLowerCase();
+  var shown = ideas.filter(function(i){
+    if (filter === 'new' && !newIds[i.id]) return false;
+    if (!q) return true;
+    return [i.idea, i.name, i.contact].join(' ').toLowerCase().indexOf(q) > -1;
+  });
+  $('count').textContent = fa(ideas.length);
+  var list = $('list'); list.replaceChildren();
+  if (!ideas.length){ list.appendChild(stateBox('💡', 'هنوز ایده‌ای نرسیده است.')); return; }
+  if (!shown.length){ list.appendChild(stateBox('🔍', 'ایده‌ای پیدا نشد.')); return; }
+
+  shown.forEach(function(item, idx){
+    var card = el('div', 'card' + (newIds[item.id] ? ' new' : ''));
+    card.style.animationDelay = Math.min(idx, 10) * 30 + 'ms';
+    if (newIds[item.id]) card.appendChild(el('span', 'new-tag', 'جدید'));
+
+    var who = el('div', 'who');
+    var name = item.name || 'بی‌نام';
+    who.appendChild(el('div', 'avatar', name.trim().charAt(0) || '؟'));
+    var meta = el('div'); meta.appendChild(el('b', null, name)); meta.appendChild(el('small', null, fmtDate(item.created_at)));
+    who.appendChild(meta); card.appendChild(who);
+
+    var text = el('div', 'idea', item.idea); card.appendChild(text);
+    if (item.idea.length > 260 || item.idea.split('\n').length > 6){
+      text.classList.add('clamp');
+      var more = el('button', 'more', 'بیشتر ▾');
+      more.onclick = function(){
+        var c = text.classList.toggle('clamp'); more.textContent = c ? 'بیشتر ▾' : 'کمتر ▴';
+      };
+      card.appendChild(more);
+    }
+    if (item.contact){
+      var c = el('div', 'contact', '📮 ' + item.contact);
+      c.onclick = function(){ copy(item.contact, 'راه ارتباطی'); };
+      card.appendChild(c);
+    }
+    var actions = el('div', 'actions');
+    var cp = el('button', null, '📋 کپی'); cp.onclick = function(){ copy(item.idea, 'ایده'); };
+    var dl = el('button', 'del', '🗑 حذف'); dl.onclick = function(){ del(item, card); };
+    actions.appendChild(cp); actions.appendChild(dl); card.appendChild(actions);
+    list.appendChild(card);
+  });
+}
+$('search').addEventListener('input', render);
+document.querySelectorAll('.chip').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); filter = b.getAttribute('data-f'); render();
+  });
+});
+$('refreshBtn').addEventListener('click', load);
+document.addEventListener('visibilitychange', function(){
+  if (!document.hidden && !$('main').classList.contains('hidden')) load();
+});
+
+/* ---------- شروع ---------- */
+if (store('session')) showMain(); else showLogin();
+</script>
+</body>
+</html>

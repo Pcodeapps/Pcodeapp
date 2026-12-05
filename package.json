@@ -1,0 +1,13 @@
+{
+  "name": "pcode",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pcode - ideas viewer",
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/core": "^7.4.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.0"
+  }
+}

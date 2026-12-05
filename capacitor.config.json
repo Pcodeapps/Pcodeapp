@@ -1,0 +1,10 @@
+{
+  "appId": "com.pcodeapps.pcode",
+  "appName": "Pcode",
+  "webDir": "www",
+  "backgroundColor": "#151724",
+  "android": {
+    "backgroundColor": "#151724",
+    "adjustMarginsForEdgeToEdge": "force"
+  }
+}
